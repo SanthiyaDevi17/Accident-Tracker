@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Accident Tracker{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">OVERVIEW</p><h1>Accident Dashboard</h1>
+  <p class="muted">Monitor reported road accidents and investigation progress.</p></div>
+  <a class="button" href="{{ url_for('report') }}">+ Report Accident</a>
+</div>
+<section class="stats">
+  <div class="stat"><span>Total Accidents</span><strong>{{ total }}</strong></div>
+  <div class="stat"><span>Fatal Accidents</span><strong>{{ fatal }}</strong></div>
+  <div class="stat"><span>Serious Accidents</span><strong>{{ serious }}</strong></div>
+  <div class="stat"><span>Under Investigation</span><strong>{{ ongoing }}</strong></div>
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2>Recently Reported Accidents</h2><a href="{{ url_for('accidents') }}">View all →</a></div>
+  {% if recent %}
+  <div class="table-wrap"><table><thead><tr><th>ID</th><th>Location</th><th>City</th><th>Date</th><th>Severity</th><th>Status</th></tr></thead>
+  <tbody>{% for a in recent %}<tr>
+    <td><a href="{{ url_for('details', accident_id=a.accident_id) }}">#{{ a.accident_id }}</a></td>
+    <td>{{ a.location }}</td><td>{{ a.city }}</td><td>{{ a.date }}</td>
+    <td><span class="tag {{ a.severity|lower }}">{{ a.severity }}</span></td><td>{{ a.status }}</td>
+  </tr>{% endfor %}</tbody></table></div>
+  {% else %}<p class="empty">No accident records yet. Report the first accident.</p>{% endif %}
+</section>
+{% endblock %}
