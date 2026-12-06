@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Application Error{% endblock %}
+{% block content %}
+<section class="panel"><h1>Database connection problem</h1><p>{{ message }}</p><details><summary>Technical detail</summary><pre>{{ detail }}</pre></details></section>
+{% endblock %}
