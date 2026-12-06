@@ -1,0 +1,192 @@
+
+{% extends "base.html" %}
+{% block title %}Accident #{{ accident.accident_id }}{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">ACCIDENT RECORD #{{ accident.accident_id }}</p>
+        <h1>{{ accident.location }}</h1>
+        <p class="muted">{{ accident.city }} · {{ accident.date }} · {{ accident.time }}</p>
+    </div>
+    <a class="button secondary" href="{{ url_for('accidents') }}">← Back to records</a>
+</div>
+
+<div class="detail-grid">
+
+<section class="panel">
+    <h2>Accident Information</h2>
+    <dl>
+        <dt>Severity</dt>
+        <dd><span class="tag {{ accident.severity|lower }}">{{ accident.severity }}</span></dd>
+        <dt>Status</dt><dd>{{ accident.status }}</dd>
+        <dt>Description</dt><dd>{{ accident.description or 'Not provided' }}</dd>
+        <dt>Weather</dt><dd>{{ accident.weather_condition or 'Not provided' }}</dd>
+        <dt>Road condition</dt><dd>{{ accident.road_condition or 'Not provided' }}</dd>
+        <dt>Reported by</dt><dd>{{ accident.reported_by or 'Not provided' }}</dd>
+        <dt>Reporter phone</dt><dd>{{ accident.reporter_phone or 'Not provided' }}</dd>
+    </dl>
+</section>
+
+<section class="panel">
+    <h2>Update Investigation Status</h2>
+    <form method="post" action="{{ url_for('update_status', accident_id=accident.accident_id) }}">
+        <label>New status
+            <select name="status">
+                {% for s in ['Reported','Under Investigation','Closed'] %}
+                <option {% if accident.status==s %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button class="button top-space" type="submit">Update Status</button>
+    </form>
+
+    <hr>
+    <h2>Delete Record</h2>
+    <p class="muted">This permanently deletes this accident record.</p>
+    <form method="post" action="{{ url_for('delete_accident', accident_id=accident.accident_id) }}" onsubmit="return confirm('Delete this accident record?')">
+        <button class="button danger" type="submit">Delete Accident</button>
+    </form>
+</section>
+
+</div>
+
+<!-- VEHICLE SECTION -->
+<section class="panel">
+    <h2>Vehicles Involved</h2>
+
+    <h3>Add Vehicle Details</h3>
+    <form method="post" action="{{ url_for('add_vehicle', accident_id=accident.accident_id) }}" class="form-grid">
+
+        <label>Vehicle Number *
+            <input type="text" name="vehicle_number" required placeholder="TN 01 AB 1234">
+        </label>
+
+        <label>Vehicle Type *
+            <select name="vehicle_type" required>
+                <option value="">Select vehicle</option>
+                <option>Car</option>
+                <option>Bike</option>
+                <option>Bus</option>
+                <option>Truck</option>
+                <option>Auto</option>
+                <option>Van</option>
+                <option>Other</option>
+            </select>
+        </label>
+
+        <label>Owner Name
+            <input type="text" name="owner_name" placeholder="Owner name">
+        </label>
+
+        <label>Damage Level
+            <select name="damage_level">
+                <option value="">Select damage</option>
+                <option>Minor</option>
+                <option>Moderate</option>
+                <option>Severe</option>
+                <option>Total Loss</option>
+            </select>
+        </label>
+
+        <div class="wide">
+            <button class="button" type="submit">Add Vehicle</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <h3>Vehicle Records</h3>
+    {% if vehicles %}
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Vehicle Number</th>
+                <th>Type</th>
+                <th>Owner</th>
+                <th>Damage</th>
+            </tr>
+            {% for v in vehicles %}
+            <tr>
+                <td>{{ v.vehicle_number }}</td>
+                <td>{{ v.vehicle_type }}</td>
+                <td>{{ v.owner_name }}</td>
+                <td>{{ v.damage_level }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">No vehicle details have been added.</p>
+    {% endif %}
+</section>
+
+<!-- VICTIM SECTION -->
+<section class="panel">
+    <h2>Victims</h2>
+
+    <h3>Add Victim Details</h3>
+    <form method="post" action="{{ url_for('add_victim', accident_id=accident.accident_id) }}" class="form-grid">
+
+        <label>Victim Name *
+            <input type="text" name="name" required placeholder="Victim name">
+        </label>
+
+        <label>Age
+            <input type="number" name="age" min="0" max="120" placeholder="Age">
+        </label>
+
+        <label>Gender
+            <select name="gender">
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </label>
+
+        <label>Injury Type
+            <select name="injury_type">
+                <option value="">Select injury</option>
+                <option>No Injury</option>
+                <option>Minor Injury</option>
+                <option>Serious Injury</option>
+                <option>Critical Injury</option>
+                <option>Fatal</option>
+            </select>
+        </label>
+
+        <div class="wide">
+            <button class="button" type="submit">Add Victim</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <h3>Victim Records</h3>
+    {% if victims %}
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Injury</th>
+            </tr>
+            {% for v in victims %}
+            <tr>
+                <td>{{ v.name }}</td>
+                <td>{{ v.age }}</td>
+                <td>{{ v.gender }}</td>
+                <td>{{ v.injury_type }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">No victim details have been added.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
