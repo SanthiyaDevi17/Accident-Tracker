@@ -1,0 +1,105 @@
+
+{% extends "base.html" %}
+{% block title %}Report Accident{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">NEW RECORD</p>
+        <h1>Report an Accident</h1>
+        <p class="muted">Enter the accident information below.</p>
+    </div>
+</div>
+
+<form method="post" class="panel form-grid">
+
+    <label class="wide">
+        Accident location *
+        <input name="location" required maxlength="255"
+               placeholder="Street, junction or landmark">
+    </label>
+
+    <label>
+        City *
+        <input name="city" required placeholder="City">
+    </label>
+
+    <label>
+        Date *
+        <input type="date" name="date" value="{{ today }}" required>
+    </label>
+
+    <label>
+        Time *
+        <input type="time" name="time" required>
+    </label>
+
+    <label>
+        Severity *
+        <select name="severity" required>
+            <option value="">Choose severity</option>
+            <option>Minor</option>
+            <option>Serious</option>
+            <option>Fatal</option>
+        </select>
+    </label>
+
+    <label>
+        Victims Involved *
+        <input type="number" name="victims_count"
+               min="0" value="0" required>
+    </label>
+
+    <label>
+        Weather condition
+        <select name="weather_condition">
+            <option value="">Choose</option>
+            <option>Clear</option>
+            <option>Cloudy</option>
+            <option>Rainy</option>
+            <option>Foggy</option>
+        </select>
+    </label>
+
+    <label>
+        Road condition
+        <select name="road_condition">
+            <option value="">Choose</option>
+            <option>Dry</option>
+            <option>Wet</option>
+            <option>Damaged</option>
+            <option>Under Repair</option>
+        </select>
+    </label>
+
+    <label>
+        Reported by
+        <input name="reported_by" placeholder="Reporter name">
+    </label>
+
+    <label>
+        Reporter phone
+        <input name="reporter_phone" type="tel"
+               pattern="[0-9+ -]{7,20}"
+               placeholder="Contact number">
+    </label>
+
+    <label class="wide">
+        Description
+        <textarea name="description" rows="4"
+                  placeholder="Describe what happened"></textarea>
+    </label>
+
+    <div class="wide actions">
+        <button class="button" type="submit">
+            Save Accident Report
+        </button>
+
+        <a class="button secondary"
+           href="{{ url_for('dashboard') }}">
+            Cancel
+        </a>
+    </div>
+
+</form>
+{% endblock %}
