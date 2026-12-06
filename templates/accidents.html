@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Accident Records{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">RECORDS</p><h1>Accident Records</h1><p class="muted">Search and filter recorded accidents.</p></div></div>
+<form method="get" class="panel filters">
+  <input name="search" value="{{ search }}" placeholder="Search location or description">
+  <input name="city" value="{{ city }}" placeholder="City">
+  <select name="severity"><option value="">All severities</option>{% for s in ['Minor','Serious','Fatal'] %}<option value="{{ s }}" {% if severity==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <select name="status"><option value="">All statuses</option>{% for s in ['Reported','Under Investigation','Closed'] %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <button class="button" type="submit">Filter</button><a class="button secondary" href="{{ url_for('accidents') }}">Reset</a>
+</form>
+<section class="panel">
+{% if accidents %}<div class="table-wrap"><table><thead><tr><th>ID</th><th>Location</th><th>City</th><th>Date / Time</th><th>Severity</th><th>Status</th><th></th></tr></thead>
+<tbody>{% for a in accidents %}<tr>
+<td>#{{ a.accident_id }}</td><td>{{ a.location }}</td><td>{{ a.city }}</td><td>{{ a.date }}<br><small>{{ a.time }}</small></td>
+<td><span class="tag {{ a.severity|lower }}">{{ a.severity }}</span></td><td>{{ a.status }}</td>
+<td><a href="{{ url_for('details', accident_id=a.accident_id) }}">Details →</a></td>
+</tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">No matching accident records found.</p>{% endif %}
+</section>
+{% endblock %}
