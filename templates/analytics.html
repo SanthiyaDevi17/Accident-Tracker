@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">INSIGHTS</p><h1>Accident Analytics</h1><p class="muted">A summary of the records stored in the database.</p></div></div>
+<div class="detail-grid">
+<section class="panel"><h2>Accidents by Severity</h2>{% for x in severity_data %}<div class="bar-row"><span>{{ x.severity }}</span><strong>{{ x.count }}</strong><div class="bar"><i style="width:{{ [x.count * 12, 100]|min }}%"></i></div></div>{% else %}<p class="empty">No data available.</p>{% endfor %}</section>
+<section class="panel"><h2>Accidents by Status</h2>{% for x in status_data %}<div class="bar-row"><span>{{ x.status }}</span><strong>{{ x.count }}</strong><div class="bar"><i style="width:{{ [x.count * 12, 100]|min }}%"></i></div></div>{% else %}<p class="empty">No data available.</p>{% endfor %}</section>
+</div>
+<section class="panel"><h2>Accidents by City</h2>{% for x in city_data %}<div class="bar-row"><span>{{ x.city }}</span><strong>{{ x.count }}</strong><div class="bar"><i style="width:{{ [x.count * 12, 100]|min }}%"></i></div></div>{% else %}<p class="empty">No data available.</p>{% endfor %}</section>
+{% endblock %}
